@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Campus Skill Exchange</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="bg-shape shape-a"></div>
+  <div class="bg-shape shape-b"></div>
+  <div class="container">
+    <header class="top-bar">
+      <div class="logo-section">
+        <h1 class="logo">💡 Skill Exchange</h1>
+      </div>
+      <button id="themeToggle" class="theme-toggle" aria-label="Toggle dark mode">
+        <span class="theme-icon">🌙</span>
+      </button>
+    </header>
+    <header class="hero reveal">
+      <p class="tag">Campus Ka Udemy</p>
+      <h1>Skill Exchange Platform</h1>
+      <p>
+        Har student teacher bhi hai aur learner bhi. Build your profile, find matches,
+        send learning requests, earn Karma Points, and run campus workshops.
+      </p>
+    </header>
+
+    <main class="grid-layout">
+      <section class="panel reveal" style="--delay: 0.05s">
+        <h2>Create / Update Profile</h2>
+        <form id="profileForm" class="form-grid">
+          <label>
+            Student Name
+            <input id="nameInput" required placeholder="e.g., Rohan" />
+          </label>
+          <label>
+            Skills I Can Teach (comma separated)
+            <textarea id="teachInput" rows="3" required placeholder="Python, Guitar, Public Speaking"></textarea>
+          </label>
+          <label>
+            Skills I Want to Learn (comma separated)
+            <textarea id="learnInput" rows="3" required placeholder="JavaScript, Dance"></textarea>
+          </label>
+          <button type="submit">Save Profile</button>
+        </form>
+      </section>
+
+      <section class="panel reveal" style="--delay: 0.1s">
+        <div class="panel-head">
+          <h2>Skill Profiles</h2>
+          <label class="inline-field">
+            I am:
+            <select id="currentUserSelect"></select>
+          </label>
+        </div>
+        <div id="profilesList" class="list"></div>
+      </section>
+
+      <section class="panel reveal" style="--delay: 0.15s">
+        <h2>Smart Matches</h2>
+        <p class="muted">Automatic matching based on teach/learn overlap.</p>
+        <div id="matchesList" class="list"></div>
+      </section>
+
+      <section class="panel reveal" style="--delay: 0.2s">
+        <h2>Learning Requests</h2>
+        <form id="requestForm" class="form-grid compact">
+          <label>
+            Learner
+            <select id="learnerSelect" required></select>
+          </label>
+          <label>
+            Mentor
+            <select id="mentorSelect" required></select>
+          </label>
+          <label>
+            Skill
+            <input id="requestSkillInput" required placeholder="e.g., Python" />
+          </label>
+          <button type="submit">Send Request</button>
+        </form>
+        <div id="requestsList" class="list"></div>
+      </section>
+
+      <section class="panel reveal" style="--delay: 0.25s">
+        <h2>Karma Leaderboard</h2>
+        <div id="leaderboardList" class="list"></div>
+      </section>
+
+      <section class="panel reveal" style="--delay: 0.3s">
+        <h2>Workshop Announcements</h2>
+        <form id="workshopForm" class="form-grid compact">
+          <label>
+            Host Name
+            <input id="hostInput" required placeholder="e.g., Aisha" />
+          </label>
+          <label>
+            Session Title
+            <input id="titleInput" required placeholder="Introduction to Git for Beginners" />
+          </label>
+          <label>
+            Date & Time
+            <input id="datetimeInput" type="datetime-local" required />
+          </label>
+          <button type="submit">Announce Workshop</button>
+        </form>
+        <div id="workshopsList" class="list"></div>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
